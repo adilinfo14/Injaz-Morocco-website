@@ -1,0 +1,96 @@
+/*
+Theme Name: INJAZ Child
+Theme URI: https://injazmorocco.noschoixpourvous.com
+Description: Thème enfant Hello Elementor pour INJAZ Al Maghrib — palette vert-bleu doux (#0F766E).
+Author: Refonte INJAZ
+Author URI: https://injazmorocco.noschoixpourvous.com
+Template: hello-elementor
+Version: 1.0.0
+Text Domain: injaz-child
+*/
+
+/* Variables CSS partagées avec la version statique */
+:root {
+  --c-primary: #0F766E;
+  --c-primary-dark: #0C5E58;
+  --c-secondary: #14B8A6;
+  --c-secondary-light: #5EEAD4;
+  --c-accent: #F59E0B;
+  --c-lime: #D9D55F;
+  --c-text: #1F2937;
+  --c-text-muted: #4B5563;
+  --c-bg: #FFFFFF;
+  --c-surface-alt: #F0FDFA;
+  --c-border: #E5E7EB;
+}
+
+/* Reset de base */
+html, body {
+  font-family: "Montserrat", "Roboto", system-ui, sans-serif;
+  color: var(--c-text);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: "Montserrat", sans-serif;
+  font-weight: 700;
+  color: var(--c-primary);
+}
+
+a { color: var(--c-primary); }
+a:hover { color: var(--c-primary-dark); }
+
+/* Boutons primaires Elementor */
+.elementor-button {
+  background: var(--c-primary) !important;
+  color: white !important;
+  border-radius: 100px !important;
+  font-weight: 600 !important;
+}
+.elementor-button:hover {
+  background: var(--c-primary-dark) !important;
+}
+
+/* Color bar signature (à placer en haut/bas via widget HTML) */
+.injaz-color-bar {
+  height: 6px;
+  width: 100%;
+  background: linear-gradient(to right,
+    #0F766E 0%, #0F766E 30%,
+    #14B8A6 30%, #14B8A6 45%,
+    #0C5E58 45%, #0C5E58 60%,
+    #F59E0B 60%, #F59E0B 75%,
+    #5EEAD4 75%, #5EEAD4 90%,
+    #0F766E 90%, #0F766E 100%);
+}
+
+/* Card programme/news */
+.injaz-card {
+  background: white;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--c-border);
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+.injaz-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(15, 118, 110, 0.14);
+}
+
+/* Skip-link accessibilité */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 0;
+  background: var(--c-primary);
+  color: white;
+  padding: 12px 20px;
+  z-index: 9999;
+  transition: top 200ms;
+}
+.skip-link:focus { top: 0; }
+
+/* Focus visible (a11y) */
+*:focus-visible {
+  outline: 3px solid var(--c-secondary);
+  outline-offset: 2px;
+}

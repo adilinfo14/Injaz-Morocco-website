@@ -1,0 +1,34 @@
+# Secrets / config locale
+.env
+.env.local
+*.env
+
+# Backups
+*.bak
+*.bak.*
+
+# Données Docker (volumes WP locaux si présents)
+wp_data/
+wp_db_data/
+wp_files/
+
+# IDE / OS
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Builds / temp
+node_modules/
+__pycache__/
+*.pyc
+
+# Logs
+*.log
+
+# Archives WP / sauvegardes ponctuelles
+*.sql
+*.zip
+*.tar.gz

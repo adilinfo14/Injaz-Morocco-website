@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 180" role="img" aria-label="INJAZ Al Maghrib — Membre de JA Worldwide">
+  <!-- Triangle facetté composé de losanges en deux teintes de teal -->
+  <!-- Géométrie : triangle global pointant vers la gauche, 4 facettes centrales en losanges -->
+  <g transform="translate(0,10)">
+    <!-- Pointe gauche (sommet du triangle) -->
+    <polygon points="10,80 90,30 90,80" fill="#1B5D6E"/>
+    <polygon points="10,80 90,80 90,130" fill="#1B5D6E"/>
+
+    <!-- Losanges centraux (rangée du haut) -->
+    <polygon points="90,30 130,55 90,80" fill="#FFFFFF" stroke="#1B5D6E" stroke-width="0.5"/>
+    <polygon points="90,30 130,30 130,55" fill="#3BB1BE"/>
+    <polygon points="130,30 170,30 130,55" fill="#1B5D6E"/>
+    <polygon points="130,55 170,30 170,80" fill="#3BB1BE"/>
+
+    <!-- Losanges centraux (rangée du bas) -->
+    <polygon points="90,80 130,80 90,130" fill="#1B5D6E"/>
+    <polygon points="90,80 130,55 130,80" fill="#FFFFFF" stroke="#1B5D6E" stroke-width="0.5"/>
+    <polygon points="130,80 170,80 130,130" fill="#FFFFFF" stroke="#1B5D6E" stroke-width="0.5"/>
+    <polygon points="90,130 130,80 130,130" fill="#3BB1BE"/>
+
+    <!-- Pointe droite supérieure -->
+    <polygon points="170,30 200,55 170,80" fill="#1B5D6E"/>
+    <!-- Pointe droite inférieure -->
+    <polygon points="170,80 200,55 170,130" fill="#3BB1BE"/>
+
+    <!-- Texte INJAZ Al Maghrib -->
+    <text x="230" y="55" font-family="Montserrat, Roboto, Arial, sans-serif" font-weight="700" font-size="36" fill="#1B5D6E" letter-spacing="0.5">INJAZ</text>
+    <text x="230" y="100" font-family="Montserrat, Roboto, Arial, sans-serif" font-weight="500" font-size="36" fill="#1B5D6E" letter-spacing="0.5">Al Maghrib</text>
+
+    <!-- Ligne séparatrice -->
+    <line x1="230" y1="118" x2="350" y2="118" stroke="#1B5D6E" stroke-width="1.2"/>
+
+    <!-- Sous-texte -->
+    <text x="230" y="138" font-family="Montserrat, Roboto, Arial, sans-serif" font-weight="500" font-size="13" fill="#1B5D6E">Membre de</text>
+    <text x="230" y="156" font-family="Montserrat, Roboto, Arial, sans-serif" font-weight="500" font-size="13" fill="#1B5D6E">JA Worldwide</text>
+  </g>
+</svg>

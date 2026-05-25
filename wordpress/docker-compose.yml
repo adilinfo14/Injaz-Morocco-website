@@ -1,0 +1,86 @@
+services:
+  wp_db:
+    image: mariadb:11
+    container_name: injaz_wp_db
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: injaz_wp
+      MARIADB_USER: injaz_wp
+      MARIADB_PASSWORD: ${WP_DB_PASSWORD}
+      MARIADB_ROOT_PASSWORD: ${WP_DB_ROOT_PASSWORD}
+    volumes:
+      - wp_db_data:/var/lib/mysql
+    networks:
+      - wp_net
+    healthcheck:
+      test: ["CMD", "mariadb-admin", "ping", "-h", "localhost", "-p${WP_DB_ROOT_PASSWORD}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  wp:
+    image: wordpress:php8.3-apache
+    container_name: injaz_wp
+    restart: unless-stopped
+    depends_on:
+      wp_db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8091:80"  # bind local seulement (Cloudflared route ensuite)
+    environment:
+      WORDPRESS_DB_HOST: wp_db:3306
+      WORDPRESS_DB_USER: injaz_wp
+      WORDPRESS_DB_PASSWORD: ${WP_DB_PASSWORD}
+      WORDPRESS_DB_NAME: injaz_wp
+      WORDPRESS_TABLE_PREFIX: injaz_
+      WORDPRESS_CONFIG_EXTRA: |
+        define('WP_DEBUG', false);
+        define('DISALLOW_FILE_EDIT', true);
+        define('WP_AUTO_UPDATE_CORE', 'minor');
+        define('FORCE_SSL_ADMIN', true);
+        define('FS_METHOD', 'direct');
+        define('WP_POST_REVISIONS', 5);
+        define('AUTOSAVE_INTERVAL', 120);
+        // Trust Cloudflare proxy for HTTPS detection
+        if (isset($$_SERVER['HTTP_X_FORWARDED_PROTO']) && $$_SERVER['HTTP_X_FORWARDED_PROTO'] === 'https') {
+            $$_SERVER['HTTPS'] = 'on';
+        }
+        if (isset($$_SERVER['HTTP_CF_CONNECTING_IP'])) {
+            $$_SERVER['REMOTE_ADDR'] = $$_SERVER['HTTP_CF_CONNECTING_IP'];
+        }
+    volumes:
+      - wp_files:/var/www/html
+      - ./themes/injaz-child:/var/www/html/wp-content/themes/injaz-child
+      - ./plugins/injaz-cpt:/var/www/html/wp-content/plugins/injaz-cpt
+      - /home/adil/injaz/site/img:/import-media:ro
+    networks:
+      - wp_net
+
+  wpcli:
+    image: wordpress:cli-php8.3
+    container_name: injaz_wp_cli
+    depends_on:
+      - wp
+    user: "33:33"
+    environment:
+      WORDPRESS_DB_HOST: wp_db:3306
+      WORDPRESS_DB_USER: injaz_wp
+      WORDPRESS_DB_PASSWORD: ${WP_DB_PASSWORD}
+      WORDPRESS_DB_NAME: injaz_wp
+      WORDPRESS_TABLE_PREFIX: injaz_
+    volumes:
+      - wp_files:/var/www/html
+      - ./themes/injaz-child:/var/www/html/wp-content/themes/injaz-child
+      - ./plugins/injaz-cpt:/var/www/html/wp-content/plugins/injaz-cpt
+      - /home/adil/injaz/site/img:/import-media:ro
+    entrypoint: ["tail", "-f", "/dev/null"]
+    networks:
+      - wp_net
+
+volumes:
+  wp_db_data:
+  wp_files:
+
+networks:
+  wp_net:
+    driver: bridge
